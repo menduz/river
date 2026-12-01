@@ -461,6 +461,7 @@ pub fn manageStart(window: *Window) void {
                 if (window_v1.getVersion() >= 2) {
                     window_v1.sendUnreliablePid(window.unreliablePid());
                 }
+                @import("WindowSecurityContext.zig").sendNew(window, window_v1);
                 if (window_v1.getVersion() >= 4) {
                     if (window.foreign_toplevel_handle) |handle| {
                         window_v1.sendIdentifier(handle.identifier);

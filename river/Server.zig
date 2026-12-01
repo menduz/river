@@ -237,6 +237,7 @@ pub fn init(server: *Server, runtime_xwayland: bool) !void {
     try server.xkb_bindings.init();
     try server.touch_gestures.init();
     try server.layer_shell.init();
+    try @import("WindowSecurityContext.zig").init();
     try server.scene.init();
     try server.om.init();
     try server.input_manager.init();
@@ -383,6 +384,7 @@ fn allowlist(server: *Server, global: *const wl.Global) bool {
 fn blocklist(server: *Server, global: *const wl.Global) bool {
     return global == server.security_context_manager.global or
         global == server.wm.global or
+        global == @import("WindowSecurityContext.zig").global or
         global == server.layer_shell.global or
         global == server.layer_shell.wlr_shell.global or
         global == server.xkb_bindings.global or
